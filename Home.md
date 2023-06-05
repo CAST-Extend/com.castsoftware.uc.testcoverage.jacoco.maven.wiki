@@ -70,7 +70,7 @@ And then run the script
                 `<version>0.8.5</version>`
             `</plugin>`
 	`</build>`  
-2. When creating the 
+2. When uploading the code to Console, the standard exclusion patterns must be modified to allow the content of target/site/jacoco folder to be analyzed.  
 
 <a name="Analysis"></a>
 ## Analysis processing
