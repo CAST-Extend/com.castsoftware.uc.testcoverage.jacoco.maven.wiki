@@ -16,7 +16,7 @@ The extension is published under GNU LGPL v3 open source license
    - [List of quality rules](#rules)
 - [Known issues](#KnownIssues)
 - [Limitations and potential enhancements](#Limitations)
-
+- [Release notes](#ReleasesNotes)
 <a name="introduction"></a>
 # Introduction 
 This extension injects jacoco maven test coverage results into CAST Imaging and allow to see the java test coverage per application in Health Dashboard and provides quality rules to see the java artifacts that have low test coverage % (java classes)  
@@ -98,6 +98,7 @@ N/A
 # Limitations and potential enhancements 
 Only Maven packaging / Java technology / Jacoco coverage tool are managed by this extension so far.  
 The coverage 
+<a name="ReleasesNotes"></a>
 ## Release Notes
-## Version 1.0.3 Release Notes
+# Version 1.0.3 Release Notes
 * Initial publication
