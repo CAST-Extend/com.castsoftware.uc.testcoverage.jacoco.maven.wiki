@@ -54,10 +54,10 @@ It requires additionaly :
 After the analysis, it's required to load the background fact metric 66004 results into the Measure schema using CAST Health dashboard REST API.
 One way of doing it, is to use the bat script inject_backgroundfact_coverage.bat provided.  
 You need to configure in this script :  
-`SET APPNAME=MyApp` : the application name
+`SET APPNAME=MyApp` : the application name  
 `SET DEPLOYFOLDER=C:/ProgramData/CAST/AIP-Console-Standalone/deploy/%APPNAME%` the Deploy folder where the code was analyzed by AIP Console 
 application name  
-And then run the script
+And then run the script  
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
 1. The source code must contain Maven configuration files (pom.xml) that contains jacoco maven plugin, see below example :  
