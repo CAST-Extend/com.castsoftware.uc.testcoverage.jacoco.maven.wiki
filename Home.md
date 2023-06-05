@@ -5,8 +5,9 @@ The extension is published under GNU LGPL v3 open source license
 # Table of content
 - [Introduction](#introduction)
 - [In what situation should you install this extension?](#situation)
-- [CAST AIP versions compatibility](#AIPcompatibility)
+- [Pre-requisites](#prerequisites)
 - [Supported DBMS servers](#SupportedDBMS)
+- [Configuration instructions](#Configuration)
 - [Configuration instructions](#Configuration)
 - [Operation instructions](#Operation)
    - [Source preparation and analysis configuration instructions](#preparation)
@@ -19,37 +20,18 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This extension provides a set of Environment Profiles to replicate the behavior of standard Java Env Profiles when source code moved to Jakarta EE libraries. 
+This extension injects jacoco maven test coverage results into CAST Imaging and allow to see the java test coverage per application in Health Dashboard and provides quality rules to see the java artifacts that have low test coverage % (java classes)  
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your JEE application uses Jakarta EE 9.0+ libraries.   
-
-How can one notice such a configuration is required ?
-
-   
-
-List of supported Jakarta packages for the last release :    
-
-| Jakarta package          | content                                                     | promoted in AIP or JEE Analyzer since V. |
-| -------------------------|:--------------------------------------------------------------------------- |:------------------------ |
-| jakarta.persistence      | Set of 22 parametrization rules, from `Hibernate 4.3-5.1 JPA 2.1` Env. Profile | not yet               |
-
-
-Upside - not yet implemented   
-| Jakarta package          | content                                                     | promoted in AIP or JEE Analyzer since V. |
-| -------------------------|:--------------------------------------------------------------------------- |:------------------------ |
-| jakarta.ejb              | Set of X parametrization rules, from `EJB 3.1+` Env. Profile                | not yet                  |
-| javax.enterprise.inject  | Set of X parametrization rules, from `JEE 7.0` Env. Profile                 | not yet                  |
-| javax.servlet            | Set of X parametrization rules, from `JEE 7.0` Env. Profile                 | not yet                  |
-| javax.faces              | Set of X parametrization rules, from `JSF 2.2` Env. Profile                 | not yet                  |
-| javax.inject             | Set of X parametrization rules, from `Spring Framework 4.x` Env. Profile    | not yet                  |
-
+When you have a Java using Maven packaging and you want to measure the test coverage.   
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
 
 This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.
-
+<a name="prerequisites"></a>
+- Have a python runtime 3.11 or above installed.  
+- The code provided must contains for each java pom project folder target/site/jacoco containing the results of maven jacoco plugin. This "build" operation must be run before CAST analysis.  
 <a name="SupportedDBMS"></a>
 # Supported DBMS servers
 
@@ -62,66 +44,54 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 
 <a name="Configuration"></a>
 # Configuration instructions
-
-Once registered, this extension is integrated to the normal process of CAST analysis.
+Once registered, this extension is integrated to the normal process of CAST analysis.  
+It requires additionaly :  
+- to install in AIP Console this Coverage extension com.castsoftware.uc.testcoverage.jacoco.maven, a.k.a "Test coverage" in Console
+- to add the test coverage background fact tile in Standalone Health dashboard : use the 2 cmp.json and app.json templates files provided in "/samples/hd tiles sample" folder and copy them to the proper configuration folder the see https://doc.castsoftware.com/display/DASHBOARDS/Health+Dashboard+tile+management
 
 <a name="Operation"></a>
 # Operation instructions
-
+After the analysis, it's required to load the background fact metric 66004 results into the Measure schema using CAST Health dashboard REST API.
+One way of doing it, is to use the bat script inject_backgroundfact_coverage.bat provided.  
+You need to configure in this script :  
+`SET APPNAME=MyApp` : the application name
+`SET DEPLOYFOLDER=C:/ProgramData/CAST/AIP-Console-Standalone/deploy/%APPNAME%` the Deploy folder where the code was analyzed by AIP Console 
+application name  
+And then run the script
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
-
-With CMS, use Extension Downloeader, and then Server Manager / Manage extension to choose extension DDDD is loaded / attached to the triplet.   
-With Console, just search for the extension and click `Install` link. (see below screen-shot).  
-Console will prompt you to re-run an analysis.  
-
-![Include extension in Console](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.jakarta.ee/main/Console_INCLUDE.png)
-
-The extension is installed and the installation log, namely update_extensions.txt, reads :   
-               com.castsoftware.labs.jakarta.ee.1.0.0
-               INF: 2023-02-10 08:57:01: Downloading extension 'com.castsoftware.labs.jakarta.ee.1.0.0'
-               Installing com.castsoftware.labs.jakarta.ee at version 1.0.0 to folder C:\ProgramData\CAST\CAST\Extensions.
-               INF: 2023-02-10 08:57:02: Extension 'com.castsoftware.labs.jakarta.ee.1.0.0' is downloaded successfully
-This ensure the extension is installed and wll be taken into account for your Jakarta EE application analysis.   
+1. The source code must contain Maven configuration files (pom.xml) that contains jacoco maven plugin, see below example
+`	<build>`
+	  `<plugins>`
+            `<!-- Runs JUnit tests under code coverage and creates a coverage report (target/site/jacoco/index.html). -->`
+            `<plugin>`
+                `<groupId>org.jacoco</groupId>`
+                `<artifactId>jacoco-maven-plugin</artifactId>`
+                `<version>0.8.5</version>`
+            `</plugin>`
+	`</build>`  
+2. When creating the 
 
 <a name="Analysis"></a>
 ## Analysis processing
-
 Analysis will be conducted as usual.
-
-
-<a name="Checks"></a>
-## Checks to be performed upon analysis
-
-As for any analysis, the following checks must be performed in order to ensure correct results:       
-* Check the logs described below:     
-
-parametization rules don't produce any log (too many hit).    
-
 
 <a name="expect"></a>
 # What results can you expect?
-
-Client/Server links corresponding to the methods parametrized will be created towards the DB objects (created by SQL Analzer) if they exist.     
-
+- Check that a file named coverageResults.ini has been generated in the deploy folder  
+- Check that the coverage ratio has been computed and filled in the Coverage tile in Health dashboard at portfolio and application level  
+- Check that you have a quality rule named "Avoid classes with low test coverage" in Engineering and Health dashboards 
 <a name="rules"></a>
 ## List of quality rules
-
 - Avoid classes with low test coverage
-
 
 <a name="KnownIssues"></a>
 # Known issues
-
-- none
+N/A
 
 <a name="Limitations"></a>
-# Limitations and potential enhancements
-
-- annotations are not part of this extension       
-
-
+# Limitations and potential enhancements 
+Only Maven packaging / Java technology / Jacoco coverage tool are managed
 ## Release Notes
-
 ## Version 1.0.3 Release Notes
 * Initial publication
