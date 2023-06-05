@@ -8,7 +8,6 @@ The extension is published under GNU LGPL v3 open source license
 - [Pre-requisites](#prerequisites)
 - [Supported DBMS servers](#SupportedDBMS)
 - [Configuration instructions](#Configuration)
-- [Configuration instructions](#Configuration)
 - [Operation instructions](#Operation)
    - [Source preparation and analysis configuration instructions](#preparation)
    - [Analysis processing](#Analysis)
@@ -25,13 +24,15 @@ This extension injects jacoco maven test coverage results into CAST Imaging and 
 <a name="situation"></a>
 # In what situation should you install this extension?
 When you have a Java using Maven packaging and you want to measure the test coverage.   
-<a name="AIPcompatibility"></a>
-# CAST AIP versions compatibility
 
-This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.
 <a name="prerequisites"></a>
 - Have a python runtime 3.10 or above installed.  
-- The code provided must contains for each java pom project folder target/site/jacoco containing the results of maven jacoco plugin. This "build" operation must be run before CAST analysis.  
+- The code provided must contains for each java pom project folder target/site/jacoco containing the results of maven jacoco plugin. This "build" operation must be run before CAST analysis. 
+
+<a name="AIPcompatibility"></a>
+# CAST AIP versions compatibility
+This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.
+ 
 <a name="SupportedDBMS"></a>
 # Supported DBMS servers
 
