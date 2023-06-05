@@ -49,7 +49,7 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 Once registered, this extension is integrated to the normal process of CAST analysis.  
 It requires additionaly :  
 - to install in AIP Console this Coverage extension com.castsoftware.uc.testcoverage.jacoco.maven, a.k.a "Test coverage" in Console
-- to add the test coverage background fact tile in Standalone Health dashboard : use the 2 cmp.json and app.json template files provided in "/samples/hd tiles sample" folder and copy them to the proper configuration folder the see https://doc.castsoftware.com/display/DASHBOARDS/Health+Dashboard+tile+management
+- to add the test coverage background fact tile in Standalone Health dashboard : use the 2 cmp.json and app.json template files provided in "/samples/hd tiles sample" folder and copy them to the proper configuration folder. See https://doc.castsoftware.com/display/DASHBOARDS/Health+Dashboard+tile+management
 
 <a name="Operation"></a>
 # Operation instructions
