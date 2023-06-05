@@ -60,8 +60,8 @@ application name
 And then run the script
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
-1. The source code must contain Maven configuration files (pom.xml) that contains jacoco maven plugin, see below example
-`	<build>`  
+1. The source code must contain Maven configuration files (pom.xml) that contains jacoco maven plugin, see below example :  
+        `<build>`  
 	  `<plugins>`  
             `<!-- Runs JUnit tests under code coverage and creates a coverage report (target/site/jacoco/index.html). -->`  
             `<plugin>`  
@@ -80,7 +80,10 @@ Analysis will be conducted as usual.
 # What results can you expect?
 - Check that a file named coverageResults.ini has been generated in the deploy folder  
 - Check that the coverage ratio has been computed and filled in the Coverage tile in Health dashboard at portfolio and application level  
-- Check that you have a quality rule named "Avoid classes with low test coverage" in Engineering and Health dashboards 
+- Check that you have a quality rule named "Avoid classes with low test coverage" in Engineering and Health dashboards  
+- In Imaging the java classes contain a "Test coverage" property expression the ration of % coverage  
+The coverage is computed as below at the class and application level :  
+(sum(branch_covered) + sum(line_covered)) / (sum(branch_to_covered) + sum(line_to_covered))
 <a name="rules"></a>
 ## List of quality rules
 - Avoid classes with low test coverage
@@ -91,7 +94,8 @@ N/A
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements 
-Only Maven packaging / Java technology / Jacoco coverage tool are managed
+Only Maven packaging / Java technology / Jacoco coverage tool are managed by this extension so far.  
+The coverage 
 ## Release Notes
 ## Version 1.0.3 Release Notes
 * Initial publication
