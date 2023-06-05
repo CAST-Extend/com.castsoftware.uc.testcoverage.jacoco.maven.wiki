@@ -61,15 +61,15 @@ And then run the script
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
 1. The source code must contain Maven configuration files (pom.xml) that contains jacoco maven plugin, see below example
-`	<build>`
-	  `<plugins>`
-            `<!-- Runs JUnit tests under code coverage and creates a coverage report (target/site/jacoco/index.html). -->`
-            `<plugin>`
-                `<groupId>org.jacoco</groupId>`
-                `<artifactId>jacoco-maven-plugin</artifactId>`
-                `<version>0.8.5</version>`
-            `</plugin>`
-	`</build>`  
+`	<build>`  
+	  `<plugins>`  
+            `<!-- Runs JUnit tests under code coverage and creates a coverage report (target/site/jacoco/index.html). -->`  
+            `<plugin>`  
+                `<groupId>org.jacoco</groupId>`  
+                `<artifactId>jacoco-maven-plugin</artifactId>`  
+                `<version>0.8.5</version>`  
+            `</plugin>`  
+	`</build>`    
 2. When uploading the code to Console, the standard exclusion patterns must be modified to allow the content of target/site/jacoco folder to be analyzed.  
 
 <a name="Analysis"></a>
