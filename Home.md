@@ -99,6 +99,6 @@ N/A
 Only Maven packaging / Java technology / Jacoco coverage tool are managed by this extension so far.  
 The coverage 
 <a name="ReleasesNotes"></a>
-## Release Notes
-# Version 1.0.3 Release Notes
+# Release Notes
+## Version 1.0.3 Release Notes
 * Initial publication
