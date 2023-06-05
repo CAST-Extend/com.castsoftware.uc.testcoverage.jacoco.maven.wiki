@@ -26,6 +26,7 @@ This extension injects jacoco maven test coverage results into CAST Imaging and 
 When you have a Java using Maven packaging and you want to measure the test coverage.   
 
 <a name="prerequisites"></a>
+# Prerequisites 
 - Have a python runtime 3.10 or above installed.  
 - The code provided must contains for each java pom project folder target/site/jacoco containing the results of maven jacoco plugin. This "build" operation must be run before CAST analysis. 
 
