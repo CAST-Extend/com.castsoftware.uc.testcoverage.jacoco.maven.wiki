@@ -30,7 +30,7 @@ When you have a Java using Maven packaging and you want to measure the test cove
 
 This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.
 <a name="prerequisites"></a>
-- Have a python runtime 3.11 or above installed.  
+- Have a python runtime 3.10 or above installed.  
 - The code provided must contains for each java pom project folder target/site/jacoco containing the results of maven jacoco plugin. This "build" operation must be run before CAST analysis.  
 <a name="SupportedDBMS"></a>
 # Supported DBMS servers
