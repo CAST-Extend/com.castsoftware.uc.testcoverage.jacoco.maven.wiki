@@ -107,7 +107,7 @@ Client/Server links corresponding to the methods parametrized will be created to
 <a name="rules"></a>
 ## List of quality rules
 
-none
+- Avoid classes with low test coverage
 
 
 <a name="KnownIssues"></a>
@@ -123,8 +123,5 @@ none
 
 ## Release Notes
 
-## Version 1.0.0 Release Notes
-* Initial publication, after installation tests     
-
-## Version 1.1.0 Release Notes
-* future release, based on feedback of previous ones
+## Version 1.0.3 Release Notes
+* Initial publication
