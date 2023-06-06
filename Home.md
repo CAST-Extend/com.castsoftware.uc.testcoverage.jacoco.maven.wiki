@@ -96,8 +96,9 @@ N/A
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements 
-Only Maven packaging / Java technology / JaCoCo Maven coverage tool are managed by this extension so far.  
-The coverage is computed only at **class** and **application** level so far.  
+* Only Maven packaging / Java technology / JaCoCo Maven coverage tool are managed by this extension so far.  Other test coverage tools could be integrated in the future.
+* The coverage is computed only at **class** and **application** level so far.
+* The QR `Avoid classes with low test coverage` does not return the coverage percentage as associated value. This requires a hack to workaround the SDK function `save_violation()`, which returns the number of occurences of a violation for a the same artifact.   
 
 <a name="ReleasesNotes"></a>
 # Release Notes
