@@ -19,7 +19,7 @@ The extension is published under GNU LGPL v3 open source license
 - [Release notes](#ReleasesNotes)
 <a name="introduction"></a>
 # Introduction 
-This extension injects jacoco maven test coverage results into CAST Imaging and allow to see the java test coverage per application in Health Dashboard and provides quality rules to see the java artifacts that have low test coverage % (java classes)  
+This extension injects JaCoCo Maven test coverage results into CAST Imaging and allow to see the java test coverage per application in Health Dashboard and provides quality rules to see the java artifacts that have low test coverage % (java classes)  
 
 <a name="situation"></a>
 # In what situation should you install this extension?
@@ -28,7 +28,7 @@ When you have a Java application using Maven packaging and you want to measure t
 <a name="prerequisites"></a>
 # Prerequisites 
 - Have a Python runtime 3.10 or above installed.  
-- The source code provided must contains for each java pom a project folder `target/site/jacoco` containing the results of maven jacoco plugin. This "build" operation must be run before CAST analysis. 
+- The source code provided must contains for each java pom a project folder `target/site/jacoco` containing the results of JaCoCo Maven plugin. This "build" operation must be run before CAST analysis. 
 
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
@@ -62,7 +62,7 @@ application name
 And then run the script  
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
-1. The source code must contain Maven configuration files (pom.xml) that contains jacoco maven plugin, see below example :  
+1. The source code must contain Maven configuration files (pom.xml) that contains JaCoCo Maven plugin, see below example :  
         `<build>`  
 	  `<plugins>`  
             `<!-- Runs JUnit tests under code coverage and creates a coverage report (target/site/jacoco/index.html). -->`  
@@ -72,7 +72,7 @@ And then run the script
                 `<version>0.8.5</version>`  
             `</plugin>`  
 	`</build>`    
-2. When uploading the code to Console, the standard exclusion patterns must be modified to allow the content of target/site/jacoco folder to be analyzed.  
+2. When uploading the code to Console, the standard exclusion patterns must be modified to allow the content of `target/site/jacoco` folder to be analyzed.  
 
 <a name="Analysis"></a>
 ## Analysis processing
@@ -96,9 +96,11 @@ N/A
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements 
-Only Maven packaging / Java technology / Jacoco coverage tool are managed by this extension so far.  
-The coverage is computed only at class and application level so far.  
+Only Maven packaging / Java technology / JaCoCo Maven coverage tool are managed by this extension so far.  
+The coverage is computed only at **class** and **application** level so far.  
+
 <a name="ReleasesNotes"></a>
 # Release Notes
+
 ## Version 1.0.3 Release Notes
 * Initial publication
