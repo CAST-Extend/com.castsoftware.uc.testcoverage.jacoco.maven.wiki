@@ -23,12 +23,12 @@ This extension injects jacoco maven test coverage results into CAST Imaging and 
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When you have a Java using Maven packaging and you want to measure the test coverage.   
+When you have a Java application using Maven packaging and you want to measure the test coverage.   
 
 <a name="prerequisites"></a>
 # Prerequisites 
-- Have a python runtime 3.10 or above installed.  
-- The code provided must contains for each java pom project folder target/site/jacoco containing the results of maven jacoco plugin. This "build" operation must be run before CAST analysis. 
+- Have a Python runtime 3.10 or above installed.  
+- The source code provided must contains for each java pom a project folder `target/site/jacoco` containing the results of maven jacoco plugin. This "build" operation must be run before CAST analysis. 
 
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
@@ -49,12 +49,12 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 Once registered, this extension is integrated to the normal process of CAST analysis.  
 It requires additionaly :  
 - to install in AIP Console this Coverage extension com.castsoftware.uc.testcoverage.jacoco.maven, a.k.a "Test coverage" in Console
-- to add the test coverage background fact tile in Standalone Health dashboard : use the 2 cmp.json and app.json template files provided in "/samples/hd tiles sample" folder and copy them to the proper configuration folder. See https://doc.castsoftware.com/display/DASHBOARDS/Health+Dashboard+tile+management
+- to add the test coverage background fact tile in Standalone Health dashboard : use the 2 `cmp.json` and `app.json` template files provided in "/samples/hd tiles sample" folder and copy them to the proper configuration folder. See https://doc.castsoftware.com/display/DASHBOARDS/Health+Dashboard+tile+management
 
 <a name="Operation"></a>
 # Operation instructions
 After the analysis, it's required to load the background fact metric 66004 results into the Measure schema using CAST Health dashboard REST API.
-One way of doing it, is to use the bat script inject_backgroundfact_coverage.bat provided.  
+One way of doing it, is to use the BAT script `inject_backgroundfact_coverage.bat` provided.  
 You need to configure in this script :  
 `SET APPNAME=MyApp` : the application name  
 `SET DEPLOYFOLDER=C:/ProgramData/CAST/AIP-Console-Standalone/deploy/%APPNAME%` the Deploy folder where the code was analyzed by AIP Console 
@@ -83,7 +83,7 @@ Analysis will be conducted as usual.
 - Check that a file named coverageResults.ini has been generated in the deploy folder  
 - Check that the coverage ratio has been computed and filled in the Coverage tile in Health dashboard at portfolio and application level  
 - Check that you have a quality rule named "Avoid classes with low test coverage" in Engineering and Health dashboards  
-- In Imaging the java classes contain a "Test coverage" property expression the ration of % coverage  
+- In Imaging the java classes contain a "Test coverage" property expression the ratio of % coverage  
 The coverage is computed as below at the class and application level :  
 (sum(branch_covered) + sum(line_covered)) / (sum(branch_to_covered) + sum(line_to_covered))
 <a name="rules"></a>
@@ -97,7 +97,7 @@ N/A
 <a name="Limitations"></a>
 # Limitations and potential enhancements 
 Only Maven packaging / Java technology / Jacoco coverage tool are managed by this extension so far.  
-The coverage is computing only at class and application level so far.  
+The coverage is computed only at class and application level so far.  
 <a name="ReleasesNotes"></a>
 # Release Notes
 ## Version 1.0.3 Release Notes
