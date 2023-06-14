@@ -19,16 +19,16 @@ The extension is published under GNU LGPL v3 open source license
 - [Release notes](#ReleasesNotes)
 <a name="introduction"></a>
 # Introduction 
-This extension injects JaCoCo Maven test coverage results into CAST Imaging and allow to see the java test coverage per application in Health Dashboard and provides quality rules to see the java artifacts that have low test coverage % (java classes)  
+This extension injects jacoco maven test coverage results into CAST Imaging and allow to see the java test coverage per application in Health Dashboard and provides quality rules to see the java artifacts that have low test coverage % (java classes)  
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When you have a Java application using Maven packaging and you want to measure the test coverage.   
+When you have a Java using Maven packaging and you want to measure the test coverage.   
 
 <a name="prerequisites"></a>
 # Prerequisites 
-- Have a Python runtime 3.10 or above installed.  
-- The source code provided must contains for each java pom a project folder `target/site/jacoco` containing the results of JaCoCo Maven plugin. This "build" operation must be run before CAST analysis. 
+- Have a python runtime 3.10 or above installed.  
+- The code provided must contains for each java pom project folder target/site/jacoco containing the results of maven jacoco plugin. This "build" operation must be run before CAST analysis. 
 
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
@@ -49,12 +49,12 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 Once registered, this extension is integrated to the normal process of CAST analysis.  
 It requires additionaly :  
 - to install in AIP Console this Coverage extension com.castsoftware.uc.testcoverage.jacoco.maven, a.k.a "Test coverage" in Console
-- to add the test coverage background fact tile in Standalone Health dashboard : use the 2 `cmp.json` and `app.json` template files provided in "/samples/hd tiles sample" folder and copy them to the proper configuration folder. See https://doc.castsoftware.com/display/DASHBOARDS/Health+Dashboard+tile+management
+- to add the test coverage background fact tile in Standalone Health dashboard : use the 2 cmp.json and app.json template files provided in "/samples/hd tiles sample" folder and copy them to the proper configuration folder. See https://doc.castsoftware.com/display/DASHBOARDS/Health+Dashboard+tile+management
 
 <a name="Operation"></a>
 # Operation instructions
 After the analysis, it's required to load the background fact metric 66004 results into the Measure schema using CAST Health dashboard REST API.
-One way of doing it, is to use the BAT script `inject_backgroundfact_coverage.bat` provided.  
+One way of doing it, is to use the bat script inject_backgroundfact_coverage.bat provided.  
 You need to configure in this script :  
 `SET APPNAME=MyApp` : the application name  
 `SET DEPLOYFOLDER=C:/ProgramData/CAST/AIP-Console-Standalone/deploy/%APPNAME%` the Deploy folder where the code was analyzed by AIP Console 
@@ -62,7 +62,7 @@ application name
 And then run the script  
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
-1. The source code must contain Maven configuration files (pom.xml) that contains JaCoCo Maven plugin, see below example :  
+1. The source code must contain Maven configuration files (pom.xml) that contains jacoco maven plugin, see below example :  
         `<build>`  
 	  `<plugins>`  
             `<!-- Runs JUnit tests under code coverage and creates a coverage report (target/site/jacoco/index.html). -->`  
@@ -72,7 +72,7 @@ And then run the script
                 `<version>0.8.5</version>`  
             `</plugin>`  
 	`</build>`    
-2. When uploading the code to Console, the standard exclusion patterns must be modified to allow the content of `target/site/jacoco` folder to be analyzed.  
+2. When uploading the code to Console, the standard exclusion patterns must be modified to allow the content of target/site/jacoco folder to be analyzed.  
 
 <a name="Analysis"></a>
 ## Analysis processing
@@ -83,7 +83,7 @@ Analysis will be conducted as usual.
 - Check that a file named coverageResults.ini has been generated in the deploy folder  
 - Check that the coverage ratio has been computed and filled in the Coverage tile in Health dashboard at portfolio and application level  
 - Check that you have a quality rule named "Avoid classes with low test coverage" in Engineering and Health dashboards  
-- In Imaging the java classes contain a "Test coverage" property expression the ratio of % coverage  
+- In Imaging the java classes contain a "Test coverage" property expression the ration of % coverage  
 The coverage is computed as below at the class and application level :  
 (sum(branch_covered) + sum(line_covered)) / (sum(branch_to_covered) + sum(line_to_covered))
 <a name="rules"></a>
@@ -96,12 +96,11 @@ N/A
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements 
-* Only Maven packaging / Java technology / JaCoCo Maven coverage tool are managed by this extension so far.  Other test coverage tools could be integrated in the future.
-* The coverage is computed only at **class** and **application** level so far.
-* The QR `Avoid classes with low test coverage` does not return the coverage percentage as associated value. This requires a hack to workaround the SDK function `save_violation()`, which returns the number of occurences of a violation for the same artifact, here always 1 (So the value has been hidden by setting the return type to 'none' in the metric tree.)  
-
+Only Maven packaging / Java technology / Jacoco coverage tool are managed by this extension so far.  
+The coverage is computing only at class and application level so far.  
 <a name="ReleasesNotes"></a>
 # Release Notes
-
-## Version 1.0.3 Release Notes
+## Version 1.0.5
+* minor fixes
+## Version 1.0.3
 * Initial publication
